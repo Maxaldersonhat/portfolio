@@ -2,7 +2,7 @@
 title: JengaAI Mombasa 2026, hackathon winner (team)
 date: 2026-12
 period: Dec 2026
-image: jengaAI.jpg
+image: JengaAI.jpg
 alt:
 draft: false
 ---
