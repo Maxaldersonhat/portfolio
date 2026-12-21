@@ -10,6 +10,23 @@ npm run serve        # builds with drafts and serves http://localhost:3000/max/
 npm run build        # published pages only -> dist/max/
 ```
 
+## Work experience
+Each job is one file in `content/experience`. It appears on the home page only, newest `start` first. To add a job, copy a file and edit it; when one ends, change `present` in `period`.
+
+```
+---
+title: Software Engineer
+company: Acme
+period: Jan 2027 – present
+start: 2027-01
+draft: false
+---
+- What you did.
+```
+
+## Recognition and photos
+Each award is one file in `content/recognition`. To attach a photo, put it in `static/images/`, then set `image: my-photo.jpg` and describe it in `alt:`. Leave `image:` empty for no photo. Resize large photos first (about 1400px wide is plenty).
+
 ## Add content
 
 Create a Markdown file in `content/projects`, `content/writing` or `content/ramblings`. The page is built and listed on the home page automatically.

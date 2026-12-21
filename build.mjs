@@ -66,6 +66,8 @@ const link = (p, section) => (p.data.url ? esc(p.data.url) : url(section, p.slug
 const projects = load("content/projects").sort(byOrder);
 const writing = load("content/writing").sort(byDateDesc);
 const ramblings = load("content/ramblings").sort(byDateDesc);
+const jobs = load("content/experience").sort((a, b) => String(b.data.start).localeCompare(String(a.data.start)));
+const awards = load("content/recognition").sort(byDateDesc);
 const about = parse("content/about.md");
 const now = parse("content/now.md");
 
@@ -99,11 +101,22 @@ const majorHtml = major.map((p) => `<p><b><a href="${link(p, "projects")}">${esc
 const shortHtml = short.length ? `<ul>\n${short.map((p) => `<li><a href="${link(p, "projects")}">${esc(p.data.title)}</a> – ${esc(p.data.summary)}</li>`).join("\n")}\n</ul>` : "";
 const list = (items, s) => (items.length ? `<ul class="plain">\n${items.map((p) => dated(p, s)).join("\n")}\n</ul>` : "");
 
+const jobsHtml = jobs.map((j) => `<p><b>${esc(j.data.title)}</b>, ${esc(j.data.company)} <span class="meta">(${esc(j.data.period)})</span></p>\n${marked.parse(j.body)}`).join("\n");
+
+function picture(p) {
+  if (!p.data.image) return "";
+  if (!existsSync(join("static/images", p.data.image))) throw new Error(`${p.slug}.md: static/images/${p.data.image} not found`);
+  return `<p><img src="${base}/images/${encodeURIComponent(p.data.image)}" alt="${esc(p.data.alt || p.data.title)}" loading="lazy"></p>\n`;
+}
+const awardsHtml = awards.map((a) => `<p><b>${esc(a.data.title)}</b> <span class="meta">(${esc(a.data.period)})</span></p>\n${marked.parse(a.body)}${picture(a)}`).join("\n");
+
 const home = `<h1>${esc(site.name)}</h1>
 <p class="meta">${esc(site.tagline)}</p>
 <p>${site.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" · ")}</p>
 <hr>
 ${marked.parse(about.body)}
+${section("Experience", jobsHtml)}
+${section("Recognition", awardsHtml)}
 ${section("Projects", majorHtml + (shortHtml ? `\n<p class="meta">Smaller projects</p>\n${shortHtml}` : ""))}
 ${section("Ramblings", list(ramblings, "ramblings"), `<p class="meta">Shorter, informal notes.</p>\n`)}
 ${section("Writing", list(writing, "writing"), `<p class="meta">Longer technical write-ups.</p>\n`)}
