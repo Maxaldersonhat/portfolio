@@ -1,0 +1,13 @@
+{
+  "name": "max-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plain static portfolio built from Markdown. No framework, no client-side JS.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:drafts": "node build.mjs --drafts",
+    "serve": "node build.mjs --drafts && npx --yes serve dist -l 3000"
+  },
+  "dependencies": { "marked": "^12.0.2" }
+}

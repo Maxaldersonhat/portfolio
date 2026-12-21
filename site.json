@@ -1,0 +1,21 @@
+{
+  "name": "Max Brian Mwaura",
+  "tagline": "Software developer. Nairobi, Kenya.",
+  "base": "",
+  "outDir": "dist",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Maxaldersonhat"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/max-mwaura-134a441a5"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:maxinmwaura@gmail.com"
+    }
+  ],
+  "sourceUrl": "https://github.com/Maxaldersonhat"
+}
