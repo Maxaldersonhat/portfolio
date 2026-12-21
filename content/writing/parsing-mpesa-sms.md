@@ -5,6 +5,8 @@ summary: How Moneypod turns unstructured SMS text into structured transactions.
 draft: false
 ---
 
+
+
 One of the things I didn't think would take as much time when building Moneypod was parsing M-Pesa messages. On the surface it looks quite straightforward. You read the SMS, get the amount, the name of the person or business, the date and a few other things, and you have a transaction. Well, it's not that straightforward.
 
 Moneypod reads the transaction messages already on your phone. The problem is that the messages were written for a human to read, not for a program to consume. There's no JSON response with an amount field that I can just pick out.
