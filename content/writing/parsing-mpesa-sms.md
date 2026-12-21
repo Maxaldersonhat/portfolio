@@ -2,7 +2,7 @@
 title: Parsing M-Pesa SMS formats that keep changing
 date: 2026-09-16
 summary: How Moneypod turns unstructured SMS text into structured transactions.
-draft: true
+draft: false
 ---
 
 One of the things I didn't think would take as much time when building Moneypod was parsing M-Pesa messages. On the surface it looks quite straightforward. You read the SMS, get the amount, the name of the person or business, the date and a few other things, and you have a transaction. Well, it's not that straightforward.

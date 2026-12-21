@@ -2,7 +2,7 @@
 title: Waiting for open banking in Kenya
 date: 2026-12-20
 summary: Following Kenya's open finance legislation and what it could mean for Moneypod.
-draft: true
+draft: false
 ---
 
 One of the things I'm looking forward to as I build Moneypod is the introduction of open banking in Kenya.
